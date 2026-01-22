@@ -1,0 +1,168 @@
+'use client';
+
+import { notFound, useParams } from 'next/navigation';
+import Image from 'next/image';
+import {
+  Box,
+  Button,
+  Typography,
+  Tooltip,
+  Container,
+  Grid,
+  Paper,
+  Stack,
+  Divider,
+} from '@mui/material';
+
+import { ATTRIBUTE_ICONS } from '../../../../constants/icons';
+
+import { itemData } from '@/constants/data';
+
+const RegenIcon = ATTRIBUTE_ICONS.regenSkill;
+const AgeIcon = ATTRIBUTE_ICONS.age;
+const MoodIcon = ATTRIBUTE_ICONS.mood;
+const SnackIcon = ATTRIBUTE_ICONS.favoriteSnack;
+const ColorIcon = ATTRIBUTE_ICONS.color;
+
+export default function AxolotlDetailsPage() {
+  const params = useParams<{ id: string }>();
+  const id = Number(params.id);
+
+  if (Number.isNaN(id)) {
+    notFound();
+  }
+
+  const ax = itemData.find((item) => item.id === id);
+
+  if (!ax) {
+    notFound();
+  }
+
+  return (
+    <Container
+      maxWidth='md'
+      sx={{
+        py: { xs: 4, md: 6 },
+      }}
+    >
+      <Paper
+        elevation={3}
+        sx={{
+          p: { xs: 2, md: 4 },
+          borderRadius: 3,
+        }}
+      >
+        <Grid container spacing={4} alignItems='flex-start'>
+          <Grid size={{ xs: 12, md: 5 }}>
+            <Box
+              sx={{
+                position: 'relative',
+                width: '100%',
+                aspectRatio: '4 / 3',
+                borderRadius: 0,
+                overflow: 'hidden',
+              }}
+            >
+              <Image
+                src={ax.img}
+                alt={ax.name}
+                fill
+                sizes='(max-width: 900px) 100vw, 50vw'
+                style={{ objectFit: 'cover' }}
+              />
+            </Box>
+          </Grid>
+
+          <Grid size={{ xs: 12, md: 7 }}>
+            <Stack spacing={2}>
+              <Typography variant='h4' component='h1'>
+                {ax.name}
+              </Typography>
+
+              <Typography variant='body1'>{ax.description}</Typography>
+
+              <Button
+                variant='contained'
+                size='large'
+                sx={{ mt: 1, borderRadius: 0 }}
+                fullWidth
+              >
+                Adopt this noodle
+              </Button>
+
+              <Divider sx={{ my: 2 }} />
+
+              <Stack direction='column' flexWrap='wrap' spacing={2}>
+                <Tooltip title='Color' arrow placement='left-start'>
+                  <Stack
+                    direction='row'
+                    spacing={1}
+                    alignItems='center'
+                    sx={{ minWidth: 140 }}
+                  >
+                    <ColorIcon fontSize='small' />
+                    <Typography variant='body2'>
+                      {ax.color.charAt(1).toLocaleUpperCase() +
+                        ax.color.slice(2)}
+                    </Typography>
+                  </Stack>
+                </Tooltip>
+                <Tooltip title='Age' arrow placement='left-start'>
+                  <Stack
+                    direction='row'
+                    spacing={1}
+                    alignItems='center'
+                    sx={{ minWidth: 140 }}
+                  >
+                    <AgeIcon fontSize='small' />
+                    <Typography variant='body2'>{ax.age}</Typography>
+                  </Stack>
+                </Tooltip>
+
+                <Tooltip title='Mood' arrow placement='left-start'>
+                  <Stack
+                    direction='row'
+                    spacing={1}
+                    alignItems='center'
+                    sx={{ minWidth: 140 }}
+                  >
+                    <MoodIcon fontSize='small' />
+                    <Typography variant='body2'>{ax.mood}</Typography>
+                  </Stack>
+                </Tooltip>
+
+                <Tooltip title='Favorite snack' arrow placement='left-start'>
+                  <Stack
+                    direction='row'
+                    spacing={1}
+                    alignItems='center'
+                    sx={{ minWidth: 140 }}
+                  >
+                    <SnackIcon fontSize='small' />
+                    <Typography variant='body2'>{ax.favoriteSnack}</Typography>
+                  </Stack>
+                </Tooltip>
+
+                <Tooltip
+                  title='Regeneration skill'
+                  arrow
+                  placement='left-start'
+                >
+                  <Stack
+                    direction='row'
+                    spacing={1}
+                    alignItems='center'
+                    sx={{ minWidth: 160 }}
+                  >
+                    <RegenIcon fontSize='small' />
+                    <Typography variant='body2'>{ax.regenSkill}</Typography>
+                  </Stack>
+                </Tooltip>
+              </Stack>
+            </Stack>
+          </Grid>
+        </Grid>
+      </Paper>
+    </Container>
+  );
+}
