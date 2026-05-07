@@ -1,21 +1,6 @@
 import { Schema, model, models } from 'mongoose';
-
-export enum AxolotlColor {
-    LEUCISTIC = 'leucistic',
-    ALBINO = 'albino',
-    GOLDEN = 'golden',
-    MELANOID = 'melanoid',
-    WILD = 'wild',
-    COPPER = 'copper',
-    MOSAIC = 'mosaic',
-    CHIMERA = 'chimera',
-}
-
-export enum AxolotlStatus {
-    AVAILABLE = 'available',
-    RESERVED = 'reserved',
-    ADOPTED = 'adopted',
-}
+export { AxolotlColor, AxolotlStatus } from '@/types/axolotl';
+import { AxolotlColor, AxolotlStatus } from '@/types/axolotl';
 
 const AxolotlSchema = new Schema(
     {

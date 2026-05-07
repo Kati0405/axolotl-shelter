@@ -1,22 +1,9 @@
+import { AxolotlColor, AxolotlStatus } from '@/types/axolotl';
+
+export { AxolotlColor, AxolotlStatus };
+
 export const pages = ['Home', 'Volonteer', 'Stories', 'Contact Us'];
 export const submenu = ['Blog', 'Podcast'];
-
-export enum AxolotlColor {
-  LEUCISTIC = 'leucistic',
-  ALBINO = 'albino',
-  GOLDEN = 'golden',
-  MELANOID = 'melanoid',
-  WILD = 'wild',
-  COPPER = 'copper',
-  MOSAIC = 'mosaic',
-  CHIMERA = 'chimera',
-}
-
-export enum AxolotlStatus {
-  AVAILABLE,
-  RESERVED,
-  ADOPTED
-}
 
 export const itemData = [
   {

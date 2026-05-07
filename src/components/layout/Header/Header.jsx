@@ -13,7 +13,7 @@ import AuthButtons from './AuthButtons/AuthButtons';
 
 export default function Header() {
   const theme = useTheme();
-  const isDesktop = useMediaQuery(theme.breakpoints.up('md'));
+  const isDesktop = useMediaQuery(theme.breakpoints.up('md'), { noSsr: true });
 
   const { favorites } = useFavorites();
 

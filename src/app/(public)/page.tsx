@@ -1,18 +1,24 @@
-'use client';
-
 import Banner from '@/components/home/Banner/Banner';
 import Gallery from '@/components/home/Gallery/Gallery';
-import { useFavorites } from '@/context/FavoritesContext';
+import { getCollection } from '@/lib/db';
 
-function App() {
-  const { favorites, toggleFavorite } = useFavorites();
+async function getAxolotls() {
+  try {
+    const collection = await getCollection('axolotls');
+    const docs = await collection.find({}).toArray();
+    return docs.map(({ _id, ...rest }: { _id: unknown; [key: string]: unknown }) => ({ ...rest, _id: String(_id) }));
+  } catch {
+    return [];
+  }
+}
+
+export default async function HomePage() {
+  const items = await getAxolotls();
 
   return (
     <>
       <Banner />
-      <Gallery favorites={favorites} onFavoriteClick={toggleFavorite} />
+      <Gallery items={items} />
     </>
   );
 }
-
-export default App;

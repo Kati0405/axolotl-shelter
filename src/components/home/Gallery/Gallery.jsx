@@ -15,14 +15,16 @@ import Image from 'next/image';
 import Link from 'next/link';
 import NoSsr from '@mui/material/NoSsr';
 
-import { itemData } from '@/constants/data';
+import { useFavorites } from '@/context/FavoritesContext';
 import { Colors } from '@/theme/mui-theme';
 
-export default function Gallery({ favorites, onFavoriteClick }) {
+export default function Gallery({ items = [] }) {
   const theme = useTheme();
   const isMdUp = useMediaQuery(theme.breakpoints.up('md'), { noSsr: true });
   const isSmUp = useMediaQuery(theme.breakpoints.up('sm'), { noSsr: true });
   const cols = isMdUp ? 3 : isSmUp ? 2 : 1;
+
+  const { favorites, toggleFavorite } = useFavorites();
 
   return (
     <Box sx={{ textAlign: 'center' }}>
@@ -32,9 +34,9 @@ export default function Gallery({ favorites, onFavoriteClick }) {
       <NoSsr>
         <Box sx={{ overflowY: 'scroll', p: 4 }}>
           <ImageList variant='masonry' cols={cols} gap={8}>
-            {itemData.map((item) => (
-              <ImageListItem key={item.img}>
-                <Link href={`/axolotl/${item.id}`}>
+            {items.map((item) => (
+              <ImageListItem key={item._id}>
+                <Link href={`/axolotl/${item._id}`}>
                   <Image
                     src={item.img}
                     alt={item.name}
@@ -54,12 +56,12 @@ export default function Gallery({ favorites, onFavoriteClick }) {
                   actionIcon={
                     <IconButton
                       sx={{
-                        color: favorites.includes(item)
+                        color: favorites.some((f) => f.id === item._id)
                           ? Colors.light
                           : Colors.white,
                       }}
-                      aria-label={`star ${item.name}`}
-                      onClick={() => onFavoriteClick(item)}
+                      aria-label={`favourite ${item.name}`}
+                      onClick={() => toggleFavorite({ id: item._id, name: item.name })}
                     >
                       <FavoriteIcon />
                     </IconButton>

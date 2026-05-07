@@ -1,6 +1,5 @@
-'use client';
-
-import { notFound, useParams } from 'next/navigation';
+import { notFound } from 'next/navigation';
+import { ObjectId } from 'mongodb';
 import Image from 'next/image';
 import {
   Box,
@@ -14,9 +13,8 @@ import {
   Divider,
 } from '@mui/material';
 
+import { getCollection } from '@/lib/db';
 import { ATTRIBUTE_ICONS } from '../../../../constants/icons';
-
-import { itemData } from '@/constants/data';
 
 const RegenIcon = ATTRIBUTE_ICONS.regenSkill;
 const AgeIcon = ATTRIBUTE_ICONS.age;
@@ -24,15 +22,25 @@ const MoodIcon = ATTRIBUTE_ICONS.mood;
 const SnackIcon = ATTRIBUTE_ICONS.favoriteSnack;
 const ColorIcon = ATTRIBUTE_ICONS.color;
 
-export default function AxolotlDetailsPage() {
-  const params = useParams<{ id: string }>();
-  const id = Number(params.id);
-
-  if (Number.isNaN(id)) {
-    notFound();
+async function getAxolotl(id: string) {
+  try {
+    const collection = await getCollection('axolotls');
+    const doc = await collection.findOne({ _id: new ObjectId(id) });
+    if (!doc) return null;
+    const { _id, ...rest } = doc;
+    return { ...rest, _id: _id.toString() };
+  } catch {
+    return null;
   }
+}
 
-  const ax = itemData.find((item) => item.id === id);
+export default async function AxolotlDetailsPage({
+  params,
+}: {
+  params: Promise<{ id: string }>;
+}) {
+  const { id } = await params;
+  const ax = await getAxolotl(id);
 
   if (!ax) {
     notFound();
@@ -102,8 +110,9 @@ export default function AxolotlDetailsPage() {
                   >
                     <ColorIcon fontSize='small' />
                     <Typography variant='body2'>
-                      {ax.color.charAt(1).toLocaleUpperCase() +
-                        ax.color.slice(2)}
+                      {ax.color
+                        ? ax.color.charAt(0).toUpperCase() + ax.color.slice(1)
+                        : '—'}
                     </Typography>
                   </Stack>
                 </Tooltip>
@@ -115,7 +124,7 @@ export default function AxolotlDetailsPage() {
                     sx={{ minWidth: 140 }}
                   >
                     <AgeIcon fontSize='small' />
-                    <Typography variant='body2'>{ax.age}</Typography>
+                    <Typography variant='body2'>{ax.age ?? '—'}</Typography>
                   </Stack>
                 </Tooltip>
 
@@ -127,7 +136,7 @@ export default function AxolotlDetailsPage() {
                     sx={{ minWidth: 140 }}
                   >
                     <MoodIcon fontSize='small' />
-                    <Typography variant='body2'>{ax.mood}</Typography>
+                    <Typography variant='body2'>{ax.mood ?? '—'}</Typography>
                   </Stack>
                 </Tooltip>
 
@@ -139,7 +148,7 @@ export default function AxolotlDetailsPage() {
                     sx={{ minWidth: 140 }}
                   >
                     <SnackIcon fontSize='small' />
-                    <Typography variant='body2'>{ax.favoriteSnack}</Typography>
+                    <Typography variant='body2'>{ax.favoriteSnack ?? '—'}</Typography>
                   </Stack>
                 </Tooltip>
 
@@ -155,7 +164,7 @@ export default function AxolotlDetailsPage() {
                     sx={{ minWidth: 160 }}
                   >
                     <RegenIcon fontSize='small' />
-                    <Typography variant='body2'>{ax.regenSkill}</Typography>
+                    <Typography variant='body2'>{ax.regenSkill ?? '—'}</Typography>
                   </Stack>
                 </Tooltip>
               </Stack>
